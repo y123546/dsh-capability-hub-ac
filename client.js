@@ -1260,9 +1260,9 @@ window.__ModuleLoader__.load({
       }
       .ch-composer-btn {
         flex: 0 0 auto !important;   /* 不被压缩：压缩会让 nowrap 文字溢出压到相邻按钮 */
-        /* 只用最小留白防重叠，其余间距交回宿主，避免中间空隙变大 */
-        margin-left: 2px !important;
-        margin-right: 2px !important;
+        /* 左侧与「完全权限」下拉分开，右侧贴紧「标准」模式组 */
+        margin-left: 12px !important;
+        margin-right: 4px !important;
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
          一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
