@@ -1249,51 +1249,13 @@ window.__ModuleLoader__.load({
         color: var(--dsw-alias-label-tertiary, #8b93a1);
         background: var(--dsw-alias-bg-layer-1, rgba(127,127,127,0.03));
       }
-      /* 宿主输入框工具条用 justify-content:space-between 把左侧 slot 与右侧
-         模式组推到两端，"套件"按钮和"标准"之间留出一大段空白。这里用 :has()
-         选中含本插件按钮的那一行，改回从头排列并把间距压到 6px，让"套件"
-         紧贴后面的模式按钮。不依赖宿主编译出来的哈希类名，DSH 升级后仍生效。 */
-      .ch-composer-btn:has(*) {
-        /* no-op: keep selector valid even where :has is unsupported */
-      }
-      div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
-        justify-content: flex-start !important;
-        gap: 6px !important;
-        /* 模式标签变长（如"工作区内修改"）时整行不许换行，套件按钮保持原位 */
-        flex-wrap: nowrap !important;
-      }
-      /* 需求：发送按钮和左侧「+ / 完全权限」都保持原位不动，只让「套件」
-         按钮贴到右侧模式组左边。做法是让 tools 撑满行内剩余空间，再给套件
-         按钮自身 margin-left:auto —— 它在 tools 内部被推到最右端，其余兄弟
-         元素仍按原顺序靠左。trailing 的 auto margin 一并清零，避免二次挤压。 */
-      div:has(.ch-composer-btn) > [class*="_tools"] {
-        flex: 1 1 auto !important;
-        margin-left: 0 !important;
-      }
-      div:has(.ch-composer-btn) > [class*="_trailing"] {
-        margin-left: 0 !important;
-      }
-      /* 「套件」靠右贴紧后面的模式组（标准/识图），前面留白由 auto margin 吃掉。
-         关键是 flex:0 0 auto —— 之前只给 tools 的子项设了不收缩，按钮自身仍会
-         被压缩，盒子变窄后 nowrap 文字溢出到相邻按钮上，形成"套件被标准压住"，
-         这正是重叠的根因。 */
-      /* 不依赖宿主哈希类名的兜底方案：直接给套件按钮加右侧间距，
-         把它从"标准"图标上推开。宿主结构一变（_tools/_trailing 类名
-         匹配不到）时，这条仍然生效。 */
+      /* 套件按钮位于 conversation.input.left 槽，右侧「标准/识图」在另一个槽里。
+         早先的 div:has(.ch-composer-btn) 规则会同时命中多个祖先层级（整行、
+         行内各层容器），互相覆盖，反而把按钮挤到重叠。这里只作用于按钮自身，
+         不碰任何宿主容器，避免与宿主布局打架。 */
       .ch-composer-btn {
-        flex: 0 0 auto !important;
-        margin-left: auto;
-        margin-right: 8px !important;
-      }
-      /* tools 允许收缩，空间不足时由内部模型名截断让位，而不是挤压按钮。 */
-      div:has(.ch-composer-btn) > [class*="_tools"] {
-        min-width: 0 !important;
-      }
-      /* 工具条内所有子项禁止收缩：nowrap 下 flex 一旦压缩某按钮，其 nowrap
-         文字会溢出盒子盖住相邻按钮（"工作区内修改"压住"套件"就是这个原因）。
-         空间不足时改由模型名（_triggerLabel，shrink:1）收缩截断让位。 */
-      div:has(.ch-composer-btn) > [class*="_tools"] > * {
-        flex-shrink: 0 !important;
+        flex: 0 0 auto !important;   /* 不被压缩：压缩会让 nowrap 文字溢出到相邻按钮上 */
+        margin-right: 10px !important; /* 与右侧模式组之间留出空隙，不贴死不重叠 */
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
          一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
