@@ -1277,10 +1277,13 @@ window.__ModuleLoader__.load({
          关键是 flex:0 0 auto —— 之前只给 tools 的子项设了不收缩，按钮自身仍会
          被压缩，盒子变窄后 nowrap 文字溢出到相邻按钮上，形成"套件被标准压住"，
          这正是重叠的根因。 */
+      /* 不依赖宿主哈希类名的兜底方案：直接给套件按钮加右侧间距，
+         把它从"标准"图标上推开。宿主结构一变（_tools/_trailing 类名
+         匹配不到）时，这条仍然生效。 */
       .ch-composer-btn {
         flex: 0 0 auto !important;
         margin-left: auto;
-        margin-right: 0;
+        margin-right: 8px !important;
       }
       /* tools 允许收缩，空间不足时由内部模型名截断让位，而不是挤压按钮。 */
       div:has(.ch-composer-btn) > [class*="_tools"] {
