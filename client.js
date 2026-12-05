@@ -1259,6 +1259,8 @@ window.__ModuleLoader__.load({
       div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
         justify-content: flex-start !important;
         gap: 6px !important;
+        /* 模式标签变长（如"工作区内修改"）时整行不许换行，套件按钮保持原位 */
+        flex-wrap: nowrap !important;
       }
       /* 需求：发送按钮和左侧「+ / 完全权限」都保持原位不动，只让「套件」
          按钮贴到右侧模式组左边。做法是让 tools 撑满行内剩余空间，再给套件
@@ -1283,6 +1285,9 @@ window.__ModuleLoader__.load({
          超长模型名截断而不是撑破工具条。 */
       div:has(.ch-composer-btn) [class*="_triggerLabel"] {
         display: inline !important;
+        /* 空间不够时模型名先收缩（截断显示），给套件按钮让位，避免整行挤压换行 */
+        min-width: 0;
+        flex-shrink: 1;
         max-width: 180px;
         overflow: hidden;
         text-overflow: ellipsis;
