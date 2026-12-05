@@ -1253,17 +1253,33 @@ window.__ModuleLoader__.load({
          早先的 div:has(.ch-composer-btn) 规则会同时命中多个祖先层级（整行、
          行内各层容器），互相覆盖，反而把按钮挤到重叠。这里只作用于按钮自身，
          不碰任何宿主容器，避免与宿主布局打架。 */
-      /* 整行保持单行不换行：窗口偏窄时宿主会把右侧模式组折到第二行。
-         nowrap 后改为让模型名截断让位，行内其余按钮不受影响。 */
+      /* 需求：整行从左到右紧凑排列，「工作区内修改」「套件」「标准」「识图」
+         依次贴紧，右侧模式组一起左移，不再被推到行尾。
+         所以三处都要改：
+           1) 整行不用 space-between（它会把左右两组甩到两端）
+           2) tools 不再 flex:1 撑满，改为按内容宽度、从头排列
+           3) trailing 的 margin-left:auto 清零（它把右侧组顶到最右） */
       div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
         flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        gap: 6px !important;
+      }
+      div:has(.ch-composer-btn) > [class*="_tools"] {
+        flex: 0 0 auto !important;
+        justify-content: flex-start !important;
+        margin-left: 0 !important;
+        min-width: 0 !important;
+      }
+      div:has(.ch-composer-btn) > [class*="_trailing"] {
+        margin-left: 0 !important;
+      }
+      /* 槽内按钮一律不收缩：被压缩时 nowrap 文字会溢出压到相邻按钮上。 */
+      div:has(.ch-composer-btn) > [class*="_tools"] > * {
+        flex-shrink: 0 !important;
       }
       .ch-composer-btn {
-        flex: 0 0 auto !important;   /* 不被压缩：压缩会让 nowrap 文字溢出压到相邻按钮 */
-        /* 用 auto 把按钮推到左侧槽的最右端，紧贴右侧「标准」模式组；
-           左边与「完全权限」的空隙由这段 auto margin 自然撑开。 */
-        margin-left: auto !important;
-        margin-right: 4px !important;
+        flex: 0 0 auto !important;
+        margin: 0 2px !important;
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
          一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
