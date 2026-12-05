@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
       }
     })();
     const h = React.createElement;
-    const { useState, useEffect, useMemo, useCallback, useRef } = React;
+    const { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } = React;
 
     const NS = 'capability-hub';
     const PANEL_ID = 'capability-hub';
@@ -1158,8 +1158,11 @@ window.__ModuleLoader__.load({
       }
       .ch-session-popover {
         position: fixed;
-        width: 340px;
-        max-width: calc(100vw - 24px);
+        /* 宽度跟随内容自适应：条目少/文字短时窗口自然收窄，长标题撑到 340px
+           上限后换行，不再固定占满 340px。 */
+        width: max-content;
+        min-width: 190px;
+        max-width: min(340px, calc(100vw - 24px));
         max-height: 420px;
         display: flex;
         flex-direction: column;
@@ -1248,14 +1251,25 @@ window.__ModuleLoader__.load({
       }
       /* 宿主输入框工具条用 justify-content:space-between 把左侧 slot 与右侧
          模式组推到两端，"套件"按钮和"标准"之间留出一大段空白。这里用 :has()
-         选中含本插件按钮的那一行，改回从头排列并把间距压到 2 字符。不依赖
-         宿主编译出来的哈希类名，DSH 升级后仍然生效。 */
+         选中含本插件按钮的那一行，改回从头排列并把间距压到 6px，让"套件"
+         紧贴后面的模式按钮。不依赖宿主编译出来的哈希类名，DSH 升级后仍生效。 */
       .ch-composer-btn:has(*) {
         /* no-op: keep selector valid even where :has is unsupported */
       }
       div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
         justify-content: flex-start !important;
-        gap: 2ch !important;
+        gap: 6px !important;
+      }
+      /* 真正的空隙来自宿主给右侧模式组（*_trailing）设的 margin-left:auto，
+         它把整组推到行尾。清零后"套件"才会紧贴"标准"。用属性选择器匹配
+         宿主哈希类名的后缀，DSH 升级换哈希名也能命中。 */
+      div:has(.ch-composer-btn) > [class*="_trailing"] {
+        margin-left: 0 !important;
+      }
+      /* 按钮自身左右各 4px 内边距叠加上层 gap，视觉上仍显松散；与相邻按钮
+         相接的一侧收紧到 2px，间距观感贴齐而点击热区不变。 */
+      .ch-composer-btn {
+        margin-right: -2px;
       }
     `;
 
@@ -4057,6 +4071,19 @@ window.__ModuleLoader__.load({
       const btnRef = useRef(null);
       const popRef = useRef(null);
 
+      // 弹窗宽度随内容自适应（width:max-content），实际宽度只有挂载后才知道。
+      // 这里在绘制前用 offsetWidth 把 left 夹回可视区，避免贴右侧时溢出窗口。
+      useLayoutEffect(() => {
+        if (!open) return;
+        const el = popRef.current;
+        if (!el || !anchorRect) return;
+        const width = el.offsetWidth;
+        if (!width) return;
+        const maxLeft = Math.max(12, window.innerWidth - width - 12);
+        const want = Math.max(12, Math.min(anchorRect.left, maxLeft));
+        el.style.left = `${want}px`;
+      });
+
       const loadSessionStatus = useCallback(async () => {
         if (!sessionId) return;
         try {
@@ -4137,8 +4164,9 @@ window.__ModuleLoader__.load({
 
       const renderPopover = () => {
         if (!open || !anchorRect) return null;
-        const popWidth = 340;
-        const left = Math.max(12, Math.min(anchorRect.left, window.innerWidth - popWidth - 12));
+        // 宽度自适应后无法预知最终宽度，先按锚点位置摆放，挂载后由下方
+        // 的 useLayoutEffect 用实测 offsetWidth 校正右边界。
+        const left = Math.max(12, anchorRect.left);
         const bottom = Math.max(12, window.innerHeight - anchorRect.top + 8);
         const popoverNode = h(
           'div',
