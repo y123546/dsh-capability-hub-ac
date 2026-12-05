@@ -1260,8 +1260,9 @@ window.__ModuleLoader__.load({
       }
       .ch-composer-btn {
         flex: 0 0 auto !important;   /* 不被压缩：压缩会让 nowrap 文字溢出压到相邻按钮 */
-        /* 左侧与「完全权限」下拉分开，右侧贴紧「标准」模式组 */
-        margin-left: 12px !important;
+        /* 用 auto 把按钮推到左侧槽的最右端，紧贴右侧「标准」模式组；
+           左边与「完全权限」的空隙由这段 auto margin 自然撑开。 */
+        margin-left: auto !important;
         margin-right: 4px !important;
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
