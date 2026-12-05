@@ -1260,16 +1260,33 @@ window.__ModuleLoader__.load({
         justify-content: flex-start !important;
         gap: 6px !important;
       }
-      /* 真正的空隙来自宿主给右侧模式组（*_trailing）设的 margin-left:auto，
-         它把整组推到行尾。清零后"套件"才会紧贴"标准"。用属性选择器匹配
-         宿主哈希类名的后缀，DSH 升级换哈希名也能命中。 */
+      /* 需求：发送按钮和左侧「+ / 完全权限」都保持原位不动，只让「套件」
+         按钮贴到右侧模式组左边。做法是让 tools 撑满行内剩余空间，再给套件
+         按钮自身 margin-left:auto —— 它在 tools 内部被推到最右端，其余兄弟
+         元素仍按原顺序靠左。trailing 的 auto margin 一并清零，避免二次挤压。 */
+      div:has(.ch-composer-btn) > [class*="_tools"] {
+        flex: 1 1 auto !important;
+        margin-left: 0 !important;
+      }
       div:has(.ch-composer-btn) > [class*="_trailing"] {
         margin-left: 0 !important;
       }
       /* 按钮自身左右各 4px 内边距叠加上层 gap，视觉上仍显松散；与相邻按钮
-         相接的一侧收紧到 2px，间距观感贴齐而点击热区不变。 */
+         相接的一侧收紧到 2px，间距观感贴齐而点击热区不变。margin-left:auto
+         把「套件」推到 tools 最右端，从而紧贴右侧模式组。 */
       .ch-composer-btn {
+        margin-left: auto;
         margin-right: -2px;
+      }
+      /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
+         一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
+         超长模型名截断而不是撑破工具条。 */
+      div:has(.ch-composer-btn) [class*="_triggerLabel"] {
+        display: inline !important;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     `;
 
