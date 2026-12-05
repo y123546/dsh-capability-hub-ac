@@ -1,7 +1,7 @@
-# @fengguanghuai/dsh-capability-hub
+# @y123546/dsh-capability-hub-ac
 
-[![npm version](https://img.shields.io/npm/v/@fengguanghuai/dsh-capability-hub)](https://www.npmjs.com/package/@fengguanghuai/dsh-capability-hub)
-[![license](https://img.shields.io/github/license/fengguanghuai/dsh-capability-hub)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@y123546/dsh-capability-hub-ac)](https://www.npmjs.com/package/@y123546/dsh-capability-hub-ac)
+[![license](https://img.shields.io/github/license/y123546/dsh-capability-hub-ac)](./LICENSE)
 [![topic](https://img.shields.io/badge/topic-dsh--plugin-0e7490)](https://github.com/topics/dsh-plugin)
 
 **English** | [简体中文](./README.zh-CN.md)
@@ -14,7 +14,7 @@ A unified capability hub for **DeepSeek Harness (DSH)** that lets you organize *
 
 | Suites & Budget Overview | Per-Suite MCP & Skill Controls | Skills & Per-Session Composer |
 | --- | --- | --- |
-| ![Suites Overview](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-suites.png) | ![Suite Detail](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-suite-detail.png) | ![Skills & Per-Session Composer](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-skills.png) |
+| ![Suites Overview](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-suites.png) | ![Suite Detail](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-suite-detail.png) | ![Skills & Per-Session Composer](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-skills.png) |
 
 ## Key Features
 
@@ -34,13 +34,13 @@ A unified capability hub for **DeepSeek Harness (DSH)** that lets you organize *
 
 ```bash
 # Install from npm into the web profile
-dsh plugin --profile web add @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web add @y123546/dsh-capability-hub-ac
 
 # Or without a global dsh install
-npx @deepseek-ai/dsh plugin --profile web add @fengguanghuai/dsh-capability-hub
+npx @deepseek-ai/dsh plugin --profile web add @y123546/dsh-capability-hub-ac
 
 # Or install directly from GitHub
-dsh plugin --profile web add github:fengguanghuai/dsh-capability-hub
+dsh plugin --profile web add github:y123546/dsh-capability-hub-ac
 ```
 
 > Restart `dsh web` (or reopen the desktop app) after installing if the sidebar entry does not appear immediately.
@@ -49,17 +49,17 @@ dsh plugin --profile web add github:fengguanghuai/dsh-capability-hub
 
 Open **Plugins → Add plugin** and enter either:
 
-- `@fengguanghuai/dsh-capability-hub`
-- `github:fengguanghuai/dsh-capability-hub`
+- `@y123546/dsh-capability-hub-ac`
+- `github:y123546/dsh-capability-hub-ac`
 
 ### Update & Uninstall
 
 ```bash
 # Update to the latest version
-dsh plugin --profile web update @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web update @y123546/dsh-capability-hub-ac
 
 # Remove the plugin
-dsh plugin --profile web remove @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web remove @y123546/dsh-capability-hub-ac
 ```
 
 > Disabling or removing this bundle immediately restores default tool and skill visibility.

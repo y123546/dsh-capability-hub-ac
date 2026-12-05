@@ -1,4 +1,4 @@
 - insert:
     - id: capability-hub
-      name: '@fengguanghuai/dsh-capability-hub'
+      name: '@y123546/dsh-capability-hub-ac'
       config: {}

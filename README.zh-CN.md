@@ -1,7 +1,7 @@
-# @fengguanghuai/dsh-capability-hub（能力中心）
+# @y123546/dsh-capability-hub-ac（能力中心）
 
-[![npm version](https://img.shields.io/npm/v/@fengguanghuai/dsh-capability-hub)](https://www.npmjs.com/package/@fengguanghuai/dsh-capability-hub)
-[![license](https://img.shields.io/github/license/fengguanghuai/dsh-capability-hub)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@y123546/dsh-capability-hub-ac)](https://www.npmjs.com/package/@y123546/dsh-capability-hub-ac)
+[![license](https://img.shields.io/github/license/y123546/dsh-capability-hub-ac)](./LICENSE)
 [![topic](https://img.shields.io/badge/topic-dsh--plugin-0e7490)](https://github.com/topics/dsh-plugin)
 
 [English](./README.md) | **简体中文**
@@ -14,7 +14,7 @@
 
 | 套件与上下文预算总览 | 套件内独立 MCP 工具与 Skill 控制 | Skills 与会话级套件注入 |
 | --- | --- | --- |
-| ![套件总览](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-suites.png) | ![套件内独立工具开关](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-suite-detail.png) | ![Skill 与会话级注入](https://raw.githubusercontent.com/fengguanghuai/dsh-capability-hub/main/assets/preview-skills.png) |
+| ![套件总览](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-suites.png) | ![套件内独立工具开关](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-suite-detail.png) | ![Skill 与会话级注入](https://raw.githubusercontent.com/y123546/dsh-capability-hub-ac/main/assets/preview-skills.png) |
 
 ## 核心特性
 
@@ -34,13 +34,13 @@
 
 ```bash
 # 从 npm 安装到 web profile
-dsh plugin --profile web add @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web add @y123546/dsh-capability-hub-ac
 
 # 如未全局安装 dsh，可使用 npx
-npx @deepseek-ai/dsh plugin --profile web add @fengguanghuai/dsh-capability-hub
+npx @deepseek-ai/dsh plugin --profile web add @y123546/dsh-capability-hub-ac
 
 # 或直接从 GitHub 安装
-dsh plugin --profile web add github:fengguanghuai/dsh-capability-hub
+dsh plugin --profile web add github:y123546/dsh-capability-hub-ac
 ```
 
 > 安装完成后，如左侧栏未立即出现入口，请重启 `dsh web`（或重启桌面端应用）。
@@ -49,17 +49,17 @@ dsh plugin --profile web add github:fengguanghuai/dsh-capability-hub
 
 打开 **Plugins → Add plugin**（插件 → 添加插件），输入以下任意地址：
 
-- `@fengguanghuai/dsh-capability-hub`
-- `github:fengguanghuai/dsh-capability-hub`
+- `@y123546/dsh-capability-hub-ac`
+- `github:y123546/dsh-capability-hub-ac`
 
 ### 更新与卸载
 
 ```bash
 # 更新到最新版本
-dsh plugin --profile web update @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web update @y123546/dsh-capability-hub-ac
 
 # 卸载插件
-dsh plugin --profile web remove @fengguanghuai/dsh-capability-hub
+dsh plugin --profile web remove @y123546/dsh-capability-hub-ac
 ```
 
 > 禁用或卸载本插件后，会自动恢复全部默认的工具与 Skill 可见性策略。

@@ -21,7 +21,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 
 // 1. Validate manifest and locales
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-assert.equal(pkg.name, '@fengguanghuai/dsh-capability-hub');
+assert.equal(pkg.name, '@y123546/dsh-capability-hub-ac');
 const zh = JSON.parse(readFileSync(join(root, 'locale/zh.json'), 'utf8'));
 const en = JSON.parse(readFileSync(join(root, 'locale/en.json'), 'utf8'));
 assert.ok(zh.meta?.title && zh.meta?.description);

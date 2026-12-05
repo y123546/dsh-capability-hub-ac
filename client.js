@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@fengguanghuai/dsh-capability-hub',
+  id: '@y123546/dsh-capability-hub-ac',
   factory(require) {
     const React = require('react');
     const ReactDOM = (() => {
@@ -79,6 +79,7 @@ window.__ModuleLoader__.load({
       'composer.reset': '恢复默认',
       'composer.usingDefault': '使用默认策略',
       'composer.footerHint': '仅影响当前会话',
+      'composer.emptySuites': '还没有套件，请在「套件」标签页创建',
       'suiteState.default': '默认开启',
       'suiteState.onDemand': '按需',
       'suiteState.disabled': '停用',
@@ -158,6 +159,7 @@ window.__ModuleLoader__.load({
       'composer.reset': 'Reset default',
       'composer.usingDefault': 'Using defaults',
       'composer.footerHint': 'Applies to this session only',
+      'composer.emptySuites': 'No suites yet — create one in the Suites tab',
       'suiteState.default': 'Default',
       'suiteState.onDemand': 'On-demand',
       'suiteState.disabled': 'Off',
@@ -1132,9 +1134,9 @@ window.__ModuleLoader__.load({
       .ch-composer-btn {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 2px;
         height: 28px;
-        padding: 0 9px;
+        padding: 0 4px;
         border-radius: 999px;
         border: 1px solid transparent;
         background: transparent;
@@ -4157,7 +4159,7 @@ window.__ModuleLoader__.load({
             'div',
             { className: 'ch-sp-list' },
             enabledBundles.length === 0
-              ? h('div', { style: { padding: '14px 8px', textAlign: 'center', fontSize: 12, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' } }, t('empty.list'))
+              ? h('div', { style: { padding: '14px 8px', textAlign: 'center', fontSize: 12, color: 'var(--dsw-alias-label-tertiary, #8b93a1)' } }, t('composer.emptySuites'))
               : enabledBundles.map((b) => {
                   const checked = activeIds.has(b.id);
                   const totalToolCount = (b.mcpDetails || []).reduce((acc, m) => acc + (m.totalTools || 0), 0);

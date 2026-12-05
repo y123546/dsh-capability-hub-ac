@@ -1,5 +1,5 @@
 {
-  "name": "@fengguanghuai/dsh-capability-hub",
+  "name": "@y123546/dsh-capability-hub-ac",
   "version": "1.1.1",
   "description": "Codex-style unified capability hub for managing MCP servers, tools, skills, and switchable capability bundles in the top-left sidebar.",
   "keywords": [
@@ -10,13 +10,13 @@
     "capability-hub"
   ],
   "license": "MIT",
-  "author": "fengguanghuai",
+  "author": "y123546",
   "engines": {
     "dsh": ">=0.2.0-0"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fengguanghuai/dsh-capability-hub.git"
+    "url": "git+https://github.com/y123546/dsh-capability-hub-ac.git"
   },
   "publishConfig": {
     "access": "public"

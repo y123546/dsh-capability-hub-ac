@@ -776,10 +776,35 @@ export function apply(ctx) {
   async function listUnderlyingSkills(cwd) {
     const skillsSvc = ctx.get('skills');
     if (!skillsSvc || typeof skillsSvc.list !== 'function') return [];
+    // 宿主 skill 注册表按 scope 分层：只传 scope:{} 会让用户级技能（~/.agents/skills
+    // 等符号链接目录）被过滤掉，只剩内置技能。对齐 dsh-armory 的 withSkillScope：
+    // 有活 Agent 时借用默认预设的 scope lease，读完后释放；拿不到就退回全局层。
+    let lease;
+    let scope;
     try {
-      return await bypassSkillPolicy.run(true, () => skillsSvc.list({ ...(cwd ? { cwd } : {}), scope: {} }));
+      const presets = ctx.get('agentPresets');
+      const wanted = presets?.defaultId;
+      if (wanted !== undefined && typeof presets?.acquireScope === 'function') {
+        lease = await presets.acquireScope(wanted);
+        scope = lease?.key;
+      }
+    } catch {
+      lease = undefined;
+      scope = undefined;
+    }
+    const options = {
+      ...(cwd ? { cwd } : {}),
+      ...(scope === undefined ? {} : { scope }),
+    };
+    try {
+      return await bypassSkillPolicy.run(true, () => skillsSvc.list(options));
     } catch {
       return [];
+    } finally {
+      const dispose = lease === undefined ? undefined : lease[Symbol.asyncDispose] ?? lease[Symbol.dispose];
+      if (typeof dispose === 'function') {
+        try { await dispose.call(lease); } catch { /* 释放失败不影响列表读取 */ }
+      }
     }
   }
 
