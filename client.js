@@ -1253,9 +1253,14 @@ window.__ModuleLoader__.load({
          早先的 div:has(.ch-composer-btn) 规则会同时命中多个祖先层级（整行、
          行内各层容器），互相覆盖，反而把按钮挤到重叠。这里只作用于按钮自身，
          不碰任何宿主容器，避免与宿主布局打架。 */
+      /* 整行保持单行不换行：窗口偏窄时宿主会把右侧模式组折到第二行。
+         nowrap 后改为让模型名截断让位，行内其余按钮不受影响。 */
+      div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
+        flex-wrap: nowrap !important;
+      }
       .ch-composer-btn {
-        flex: 0 0 auto !important;   /* 不被压缩：压缩会让 nowrap 文字溢出到相邻按钮上 */
-        margin-right: 10px !important; /* 与右侧模式组之间留出空隙，不贴死不重叠 */
+        flex: 0 0 auto !important;    /* 不被压缩：压缩会让 nowrap 文字溢出压到相邻按钮 */
+        margin-right: 4px !important; /* 与右侧模式组贴紧但留一点空隙，不重叠 */
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
          一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
