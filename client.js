@@ -1273,12 +1273,17 @@ window.__ModuleLoader__.load({
       div:has(.ch-composer-btn) > [class*="_trailing"] {
         margin-left: 0 !important;
       }
-      /* 按钮自身左右各 4px 内边距叠加上层 gap，视觉上仍显松散；与相邻按钮
-         相接的一侧收紧到 2px，间距观感贴齐而点击热区不变。margin-left:auto
-         把「套件」推到 tools 最右端，从而紧贴右侧模式组。 */
+      /* 「套件」自然紧跟权限按钮（不再用 auto margin 贴右端：权限标签变长、
+         tools 空间不足时 auto margin 失效，按钮会贴死甚至压到权限文字上）。 */
       .ch-composer-btn {
-        margin-left: auto;
-        margin-right: -2px;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      /* 工具条内所有子项禁止收缩：nowrap 下 flex 一旦压缩某按钮，其 nowrap
+         文字会溢出盒子盖住相邻按钮（"工作区内修改"压住"套件"就是这个原因）。
+         空间不足时改由模型名（_triggerLabel，shrink:1）收缩截断让位。 */
+      div:has(.ch-composer-btn) > [class*="_tools"] > * {
+        flex-shrink: 0 !important;
       }
       /* 新版宿主在空间偏紧时把模型选择器的文字标签设为 display:none，只留
          一个图标，导致"看不出当前用的哪个模型"。这里强制显示并加省略号，
