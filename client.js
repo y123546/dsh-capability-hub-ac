@@ -1246,6 +1246,17 @@ window.__ModuleLoader__.load({
         color: var(--dsw-alias-label-tertiary, #8b93a1);
         background: var(--dsw-alias-bg-layer-1, rgba(127,127,127,0.03));
       }
+      /* 宿主输入框工具条用 justify-content:space-between 把左侧 slot 与右侧
+         模式组推到两端，"套件"按钮和"标准"之间留出一大段空白。这里用 :has()
+         选中含本插件按钮的那一行，改回从头排列并把间距压到 2 字符。不依赖
+         宿主编译出来的哈希类名，DSH 升级后仍然生效。 */
+      .ch-composer-btn:has(*) {
+        /* no-op: keep selector valid even where :has is unsupported */
+      }
+      div:has(.ch-composer-btn):not(.ch-session-popover):not(.ch-modal) {
+        justify-content: flex-start !important;
+        gap: 2ch !important;
+      }
     `;
 
     function HubSidebarIcon({ size = 16 }) {
