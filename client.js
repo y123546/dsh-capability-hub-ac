@@ -1273,11 +1273,18 @@ window.__ModuleLoader__.load({
       div:has(.ch-composer-btn) > [class*="_trailing"] {
         margin-left: 0 !important;
       }
-      /* 「套件」自然紧跟权限按钮（不再用 auto margin 贴右端：权限标签变长、
-         tools 空间不足时 auto margin 失效，按钮会贴死甚至压到权限文字上）。 */
+      /* 「套件」靠右贴紧后面的模式组（标准/识图），前面留白由 auto margin 吃掉。
+         关键是 flex:0 0 auto —— 之前只给 tools 的子项设了不收缩，按钮自身仍会
+         被压缩，盒子变窄后 nowrap 文字溢出到相邻按钮上，形成"套件被标准压住"，
+         这正是重叠的根因。 */
       .ch-composer-btn {
-        margin-left: 0;
+        flex: 0 0 auto !important;
+        margin-left: auto;
         margin-right: 0;
+      }
+      /* tools 允许收缩，空间不足时由内部模型名截断让位，而不是挤压按钮。 */
+      div:has(.ch-composer-btn) > [class*="_tools"] {
+        min-width: 0 !important;
       }
       /* 工具条内所有子项禁止收缩：nowrap 下 flex 一旦压缩某按钮，其 nowrap
          文字会溢出盒子盖住相邻按钮（"工作区内修改"压住"套件"就是这个原因）。
