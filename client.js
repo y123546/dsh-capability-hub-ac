@@ -1273,6 +1273,19 @@ window.__ModuleLoader__.load({
       div:has(.ch-composer-btn) > [class*="_trailing"] {
         margin-left: 0 !important;
       }
+      /* 「标准」组（标准 / 技能方块 / 识图 / 模型）在宿主里是 standardControls，
+         gap 为 12px，而「标准」按钮自带 margin-right:-12px 去贴住方块。结果是
+         标准↔方块贴死、方块↔识图却留着 12px，与左侧 6~8px 的节奏不一致，看起来
+         中间多出一块空隙。这里把该组统一成 8px，并把那个负 margin 归零。 */
+      div:has(.ch-composer-btn) [class*="_standardControls"] {
+        gap: 8px !important;
+      }
+      div:has(.ch-composer-btn) [class*="_standardControls"] button[aria-label="优化"] {
+        margin-right: 0 !important;
+      }
+      div:has(.ch-composer-btn) > [class*="_trailing"] {
+        gap: 8px !important;
+      }
       /* 槽内按钮一律不收缩：被压缩时 nowrap 文字会溢出压到相邻按钮上。 */
       div:has(.ch-composer-btn) > [class*="_tools"] > * {
         flex-shrink: 0 !important;
