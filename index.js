@@ -734,12 +734,21 @@ export function apply(ctx) {
     return [...found];
   }
 
+  // DSH 0.3.0 removed `tools.definitions()` in favour of `tools.getAll()`.
+  // Support both so one build works on 0.1.x/0.2.x and 0.3.x.
+  function listToolDefinitions(toolsSvc) {
+    if (!toolsSvc) return [];
+    if (typeof toolsSvc.definitions === 'function') return toolsSvc.definitions();
+    if (typeof toolsSvc.getAll === 'function') return toolsSvc.getAll();
+    return [];
+  }
+
   function collectMcpToolsMap() {
     const toolsSvc = ctx.get('tools');
     const byServer = {};
     const detailsByServer = {};
-    if (toolsSvc && typeof toolsSvc.definitions === 'function') {
-      for (const def of toolsSvc.definitions()) {
+    if (toolsSvc) {
+      for (const def of listToolDefinitions(toolsSvc)) {
         const m = MCP_TOOL_RE.exec(def.name);
         if (!m) continue;
         const [, srv, shortName] = m;
@@ -822,13 +831,13 @@ export function apply(ctx) {
 
   function computeCurrentDeniedGlobalTools(sessionId) {
     const toolsSvc = ctx.get('tools');
-    if (!toolsSvc || typeof toolsSvc.definitions !== 'function') return [];
+    if (!toolsSvc) return [];
     const { byServer } = collectMcpToolsMap();
     const { deniedTools } = computeEffectivePolicy(state, byServer, [], {
       sessionId,
       resolveParentSessionId,
     });
-    const knownGlobals = new Set(toolsSvc.definitions().map(d => d.name));
+    const knownGlobals = new Set(listToolDefinitions(toolsSvc).map(d => d.name));
     return [...deniedTools].filter(t => t !== 'run_code' && knownGlobals.has(t));
   }
 
