@@ -1270,8 +1270,19 @@ window.__ModuleLoader__.load({
         margin-left: 0 !important;
         min-width: 0 !important;
       }
+      /* 需求：发送按钮贴到卡片右侧，与右边线留一个空格(4px)。trailing 用 auto
+         外边距靠右；空间不足时允许收缩，由模型选择器先截断，避免整行溢出把
+         发送按钮顶到卡片外面。 */
       div:has(.ch-composer-btn) > [class*="_trailing"] {
-        margin-left: 0 !important;
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+      }
+
+      /* 卡片内边距收到 4px，发送按钮右边距就是「一个空格」的量。 */
+      div:has(.ch-composer-btn)[class*="_row"] {
+        padding-right: 4px !important;
       }
       /* 「标准」组（标准 / 技能方块 / 识图 / 模型）在宿主里是 standardControls，
          gap 为 12px，而「标准」按钮自带 margin-right:-12px 去贴住方块。结果是
@@ -1279,6 +1290,21 @@ window.__ModuleLoader__.load({
          中间多出一块空隙。这里把该组统一成 8px，并把那个负 margin 归零。 */
       div:has(.ch-composer-btn) [class*="_standardControls"] {
         gap: 8px !important;
+        /* 允许整组收缩，把空间让给模型名截断，而不是把发送按钮挤出卡片。 */
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+      }
+
+      /* 模型选择器容器/按钮允许收缩，配合下面的 label 截断。 */
+      div:has(.ch-composer-btn) [class*="_9r0rkG_root"],
+      div:has(.ch-composer-btn) [class*="_9r0rkG_trigger"] {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+      }
+
+      /* 发送按钮（primary）绝不被压缩。 */
+      div:has(.ch-composer-btn) [class*="_primary"] {
+        flex: 0 0 auto !important;
       }
       div:has(.ch-composer-btn) [class*="_standardControls"] button[aria-label="优化"] {
         margin-right: 0 !important;
@@ -1302,7 +1328,7 @@ window.__ModuleLoader__.load({
         /* 空间不够时模型名先收缩（截断显示），给套件按钮让位，避免整行挤压换行 */
         min-width: 0;
         flex-shrink: 1;
-        max-width: 180px;
+        max-width: 140px;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
