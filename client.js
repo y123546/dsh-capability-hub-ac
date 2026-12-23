@@ -1315,6 +1315,13 @@ window.__ModuleLoader__.load({
       div:has(.ch-composer-btn) [class*="_primary"] {
         flex: 0 0 auto !important;
       }
+
+      /* 识图(vr-vision-toggle)不许收缩：空间紧时它会被压到 33px，文字溢出
+         盖到右侧模型选择器上，看起来像被模型框覆盖。锁定为内容宽度。 */
+      div:has(.ch-composer-btn) .vr-vision-toggle {
+        flex: 0 0 auto !important;
+        min-width: max-content !important;
+      }
       div:has(.ch-composer-btn) [class*="_standardControls"] button[aria-label="优化"] {
         margin-right: 0 !important;
       }
