@@ -1295,11 +1295,20 @@ window.__ModuleLoader__.load({
         min-width: 0 !important;
       }
 
-      /* 模型选择器容器/按钮允许收缩，配合下面的 label 截断。 */
-      div:has(.ch-composer-btn) [class*="_9r0rkG_root"],
+      /* 模型选择器容器/按钮允许收缩，配合下面的 label 截断。
+         注意：root 是 block 容器，内部按钮若仍按内容宽度(192px)会溢出被压缩后的
+         root（窄窗口下压到发送按钮上面），所以 trigger 必须 max-width:100% 跟随，
+         root 用 overflow:hidden 兜底。 */
+      div:has(.ch-composer-btn) [class*="_9r0rkG_root"] {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+      }
       div:has(.ch-composer-btn) [class*="_9r0rkG_trigger"] {
         flex: 0 1 auto !important;
         min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
       }
 
       /* 发送按钮（primary）绝不被压缩。 */
@@ -1328,7 +1337,8 @@ window.__ModuleLoader__.load({
         /* 空间不够时模型名先收缩（截断显示），给套件按钮让位，避免整行挤压换行 */
         min-width: 0;
         flex-shrink: 1;
-        max-width: 140px;
+        /* 宽窗口最多 140px；窄窗口跟随 trigger 收缩，避免溢出。 */
+        max-width: min(140px, 100%);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
